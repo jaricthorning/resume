@@ -27,7 +27,7 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
-\input{glyphtounicode}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\fi
 
 
 %----------FONT OPTIONS----------
@@ -67,7 +67,7 @@
 }{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
 
 % Ensure that generate pdf is machine readable/ATS parsable
-\pdfgentounicode=1
+\ifdefined\pdfgentounicode\pdfgentounicode=1\fi % pdfTeX only; XeTeX emits Unicode natively
 
 %-------------------------
 % Custom commands
@@ -126,71 +126,71 @@
     \href{https://github.com/jaricthorning}{\underline{\github}}
 \end{center}
 
-%-----------EDUCATION-----------
-\section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {University of Queensland}{Brisbane, Australia}
-
-      
-      % ----------- Bachelor of Engineering -----------
-        \resumeSubSubheading
-            {Bachelor of Electrical and Computer Engineering (Honours) (Dual Major)}{Feb 2014 - Jun 2020}
-            % \resumeItemListStart
-            %     \resumeItem{Achievement Item}
-            %      {Description of work involved.}
-            % \resumeItemListEnd
-        %-----------------------------------------------
-        % ----------- Bachelor of Science -----------
-       \resumeSubSubheading
-            {Bachelor of Computer Science}{Feb 2014 - Jun 2020}
-            % \resumeItemListStart
-            %     \resumeItem{Achievement Item}
-            %      {Description of work involved.}
-            % \resumeItemListEnd
-        %-----------------------------------------------
-    
-  \resumeSubHeadingListEnd
-
-
 %-----------EXPERIENCE-----------
 \section{Experience}
   \resumeSubHeadingListStart
 
     \resumeSubheading
+      {DroneShield}{Sydney, Australia}
+
+
+    % ----------- DroneShield -----------
+       % ----------- Senior Software Engineer -----------
+       \resumeSubSubheading
+            {Senior Software Engineer}{Dec 2026 - Present}
+            \resumeItemListStart
+            \resumeItem{Software subject-matter expert for the RF countermeasures software stack. Set technical direction and drive cross-team alignment, carrying product-critical features from requirements and architecture through integration, release and field support.}
+            \resumeItem{Mentor engineers on design, implementation and review practice, and raise software quality through rigorous code review and lightweight change-management processes.}
+            \resumeItemListEnd
+        %-----------------------------------------------
+       % ----------- Embedded Software Engineer -----------
+       \resumeSubSubheading
+            {Embedded Software Engineer}{Jul 2025 - Dec 2026}
+            \resumeItemListStart
+            \resumeItem{Feature lead for configurable transmit-power control on a fielded RF disruption product, rebuilding TX calibration and shipping on schedule for a quarterly release.}
+            \resumeItem{Co-led architecture and FPGA integration of the disruption service for a next-generation wideband platform, defining cross-team interfaces and introducing active state feedback that significantly improved device robustness.}
+            \resumeItem{Led high-EIRP firmware integration (calibration, web UI, multi-carrier) and RF emitter library releases adding wideband, GNSS and custom waveform support.}
+            \resumeItem{Developed Python-based production calibration for RF transmit chains, cutting production pre-heating to three minutes.}
+            \resumeItem{Delivered urgent integration fixes during system testing and an embedded Linux (Yocto) migration. Early adopter of AI-assisted development (Claude Code) for tooling, tests and documentation.}
+            \resumeItemListEnd
+        %-----------------------------------------------
+       % ----------- Embedded Engineer -----------
+       \resumeSubSubheading
+            {Embedded Engineer}{Aug 2024 - Jul 2025}
+            \resumeItemListStart
+            \resumeItem{Defined RF field testing processes and delivered real-world disruption performance metrics.}
+            \resumeItem{Built a Python-based lab automation framework and RF hardware-in-the-loop test tooling.}
+            \resumeItemListEnd
+        %-----------------------------------------------
+
+    \resumeSubheading
       {Morse Micro}{Sydney, Australia}
 
-      
+
     % ----------- Morse Micro -----------
        % ----------- Team Lead Position -----------
        \resumeSubSubheading
-            {Team Lead, System Integration Testing}{Jan 2023 - Present}
+            {Team Lead, System Integration Testing}{Jan 2023 - Aug 2024}
             \resumeItemListStart
-            \resumeItem{Managing a cross-functional team of engineers, with varying seniority and experience. Overseeing the development of automated real-world test infrastructure. Responsible for sprints, team meetings, 1:1s, performance reviews, OKR definition, cross-team collaboration, and reporting to senior leadership.}
-            \resumeItem{Led international Wi-Fi HaLow interoperability and coexistence test events for the Wireless Broadband Alliance. Developed a series of stand alone test applications, including a 2D throughput survey, a GPS based signal strength monitor and an ESP-32 based HaLow weather station.}
-            \resumeItem{Built an on-device Flask based data capture tool to help run HaLow/ Z-Wave coexistence testing. Resulting in a smooth key customer demo, with live data capture updates.}
-            \resumeItem{Designed, built and tested Variable Attenuator, Channel Emulator and RF Multiplexed chambered test setups. Also built custom 2000 unit test rig using aluminum profiles and 3D printed PETG components.}
-            \resumeItem{Working with the core engineering team to feedback and report underlying RF issues, the applications team to sign-off on customer releases, and the marketing team to produce marking collateral and aid in sales.}
+            \resumeItem{Led a cross-functional team of engineers building automated real-world test infrastructure, owning sprints, 1:1s, performance reviews, OKRs and reporting to senior leadership.}
+            \resumeItem{Led international Wi-Fi HaLow interoperability and coexistence test events for the Wireless Broadband Alliance, building supporting test tools including a throughput survey, GPS signal-strength monitor and on-device data capture for a key customer demo.}
+            \resumeItem{Designed and built RF test setups (variable attenuator, channel emulator, multiplexed chambers) and a custom 2000-unit test rig.}
             \resumeItemListEnd
         %-----------------------------------------------
         % ----------- Applications Engineer -----------
         \resumeSubSubheading
             {Applications Engineer}{Jan 2022 - Jan 2023}
             \resumeItemListStart
-                \resumeItem{Sole developer of comprehensive Python-based automation suite, used for both lab and real-world field testing. The suite automates the running of tests, visualisation of data, and final report generation. It uses a combination of asyncio, asyncSSH, fastAPI, SQLAlchemy, PostgreSQL, pandas, matplotlib, plotly/dash and fpdf. Jenkins is used for remote server test runs and Bitbucket Pipelines/ PyTest is used for CICD.}
-                \resumeItem{Designed an AWS OpenVPN data back-haul solution for remote in-field testing and created a Python CLI for user/certificate management.}
-                \resumeItem{Performed site surveys, including collecting overhead drone shots, floor plans, spectrum analysis captures and in-band noise measurements.}
-                \resumeItem{Led several graduate programs, developing rotation program, presenting and generally up-skilling recently hired graduates.}
+                \resumeItem{Sole developer of a Python test automation suite for lab and field testing, covering test execution, data visualisation and report generation (asyncio, FastAPI, PostgreSQL, pandas, Plotly/Dash, Jenkins, PyTest CI/CD).}
+                \resumeItem{Designed an AWS OpenVPN back-haul for remote field testing, performed RF site surveys, and ran the graduate rotation program.}
             \resumeItemListEnd
         %-----------------------------------------------
         % ----------- Graduate Engineer -----------
         \resumeSubSubheading
             {Graduate Engineer (Software)}{Jan 2021 - Jan 2022}
             \resumeItemListStart
-                \resumeItem{Gathered user requirements and wrote a TLV based UART communication protocol in C, enabling removal of the standard printf library and resulting in 20\% lower overall memory usage.}
-                \resumeItem{Debugged chip firmware issues, including interrupt handler exceptions and compiler optimisation issues.}
-                \resumeItem{Used git/ bitbucket for version control and team collaboration, Jira for task allocation and Confluence for feature documentation.}
-                \resumeItem{Built and brought up evaluation kits for cross-team usage.}
+                \resumeItem{Wrote a TLV-based UART communication protocol in C, removing the standard printf library and cutting overall memory usage by 20\%.}
+                \resumeItem{Debugged chip firmware issues (interrupt handler exceptions, compiler optimisation) and brought up evaluation kits for cross-team use.}
             \resumeItemListEnd
         %-----------------------------------------------
         % ----------- Arup -----------
@@ -222,6 +222,33 @@
   \resumeSubHeadingListEnd
 
 
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Queensland}{Brisbane, Australia}
+
+      
+      % ----------- Bachelor of Engineering -----------
+        \resumeSubSubheading
+            {Bachelor of Electrical and Computer Engineering (Honours) (Dual Major)}{Feb 2014 - Jun 2020}
+            % \resumeItemListStart
+            %     \resumeItem{Achievement Item}
+            %      {Description of work involved.}
+            % \resumeItemListEnd
+        %-----------------------------------------------
+        % ----------- Bachelor of Science -----------
+       \resumeSubSubheading
+            {Bachelor of Computer Science}{Feb 2014 - Jun 2020}
+            % \resumeItemListStart
+            %     \resumeItem{Achievement Item}
+            %      {Description of work involved.}
+            % \resumeItemListEnd
+        %-----------------------------------------------
+    
+  \resumeSubHeadingListEnd
+
+
 %
 %-----------PROGRAMMING SKILLS-----------
 \section{Technical Capabilities}
@@ -229,7 +256,7 @@
     \small{\item{
      \textbf{Languages}{: Python, C/C++, Java, PostgreSQL, JavaScript, HTML/CSS, Swift} \\
      \textbf{Frameworks}{: Django, Flask, FastAPI, React, Next.js, PyQT, PyTest} \\
-     \textbf{Development Tools}{: Git, Jenkins, Atlassian Suite, Linux} \\
+     \textbf{Development Tools}{: Git, GitLab, Jenkins, Atlassian Suite, Linux, Yocto, Claude Code} \\
      \textbf{Libraries}{: Asyncio, Pandas, Matplotlib, Numpy, Pip, Poetry, PyEnv} \\
      \textbf{Analysis Tools}{: Wireshark, Logic, Pandas, Matplotlib, Numpy, Gdb/Valgrind} \\
      \textbf{Software}{: Datagrip, Visual Studio, QT Designer, BambuStudio/Fusion360, Slack, Microsoft Suite, Google Suite} \\
@@ -237,6 +264,16 @@
      \textbf{Equipment}{: Spectrum Analyser, Variable Attenuator, Channel Emulator, Signal Generator/ Oscilloscope, Power Supply, Logic Analyser, Pluto SDR, LitePoint} \\
     }}
  \end{itemize}
+
+%-----------PAPERS-----------
+\section{Papers}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{\href{https://ieeexplore.ieee.org/document/10376041}{Wi-Fi HaLow Internet of Things System on Chip (SoC) in Sub-1 GHz}}}{Oct 2023}
+          \resumeItemListStart
+            \resumeItem{M. S. Raju, A. Shrestha, A. Terry, E. Mendel, \textbf{J. Thorning}, J. Baxter, M. Mohammed, N. Weste, R. K. Chikkam, Y. Zhu. In \emph{2023 22nd International Symposium on Communications and Information Technologies (ISCIT)}, Sydney, Australia, pp.~1--5. DOI: \href{https://doi.org/10.1109/ISCIT57293.2023.10376041}{10.1109/ISCIT57293.2023.10376041}}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
 
 %-----------PROJECTS-----------
 \section{Projects}

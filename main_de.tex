@@ -1,0 +1,258 @@
+%-------------------------
+% Lebenslauf (Deutsch) in Latex
+% Author : Jaric Thorning
+% Based off of: https://github.com/jakegut/resume
+% License : MIT
+%------------------------
+
+%------------- VARIABLES -------------------
+\def\name{Jaric Thorning}
+\def\phone{0000 000 000}
+\def\email{example@email.com}
+\def\linkedIn{linkedin.com/in/jaricthorning}
+\def\github{github.com/jaricthorning}
+
+%-------------------------------------------
+
+\documentclass[a4paper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[ngerman]{babel}
+\usepackage{tabularx}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\fi
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\ifdefined\pdfgentounicode\pdfgentounicode=1\fi % pdfTeX only; XeTeX emits Unicode natively
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape \name} \\ \vspace{1pt}
+    \small \phone $|$ \href{mailto:x@x.com}{\underline{\email}} $|$
+    \href{https://linkedin.com/in/jaricthorning}{\underline{\linkedIn}} $|$
+    \href{https://github.com/jaricthorning}{\underline{\github}}
+\end{center}
+
+%-----------BERUFSERFAHRUNG-----------
+\section{Berufserfahrung}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {DroneShield}{Sydney, Australien}{}{}
+
+       % ----------- Senior Software Engineer -----------
+       \resumeSubSubheading
+            {Senior Software Engineer}{Dez. 2026 -- heute}
+            \resumeItemListStart
+            \resumeItem{Fachexperte (SME) für den Software-Stack der HF-Gegenmaßnahmen. Gebe die technische Richtung vor und sorge für teamübergreifende Abstimmung. Verantworte produktkritische Features von Anforderungen und Architektur über Integration und Release bis zum Feldsupport.}
+            \resumeItem{Mentoring von Ingenieuren in Design-, Implementierungs- und Review-Praxis; Steigerung der Softwarequalität durch gründliche Code-Reviews und schlanke Change-Management-Prozesse.}
+            \resumeItemListEnd
+
+       % ----------- Embedded Software Engineer -----------
+       \resumeSubSubheading
+            {Embedded Software Engineer}{Juli 2025 -- Dez. 2026}
+            \resumeItemListStart
+            \resumeItem{Feature Lead für eine konfigurierbare Sendeleistungssteuerung eines im Einsatz befindlichen HF-Störsystems; TX-Kalibrierung neu aufgebaut und termingerecht zum Quartalsrelease ausgeliefert.}
+            \resumeItem{Gemeinsame Leitung von Architektur und FPGA-Integration des Störungsdienstes für eine breitbandige Plattform der nächsten Generation; teamübergreifende Schnittstellen definiert und aktive Zustandsrückmeldung eingeführt, die die Robustheit des Geräts deutlich verbesserte.}
+            \resumeItem{Leitung der Integration einer High-EIRP-Firmware (Kalibrierung, Web-UI, Multi-Carrier) sowie von Releases der HF-Emitter-Bibliothek mit Breitband-, GNSS- und benutzerdefinierter Wellenform-Unterstützung.}
+            \resumeItem{Python-basierte Produktionskalibrierung für HF-Sendeketten entwickelt und die Vorwärmzeit in der Produktion auf drei Minuten reduziert.}
+            \resumeItem{Dringende Integrationsfixes während Systemtests und einer Migration auf Embedded Linux (Yocto) geliefert. Früher Anwender KI-gestützter Entwicklung (Claude Code) für Tooling, Tests und Dokumentation.}
+            \resumeItemListEnd
+
+       % ----------- Embedded Engineer -----------
+       \resumeSubSubheading
+            {Embedded Engineer}{Aug. 2024 -- Juli 2025}
+            \resumeItemListStart
+            \resumeItem{HF-Feldtestprozesse definiert und reale Leistungskennzahlen der Störwirkung geliefert.}
+            \resumeItem{Python-basiertes Laborautomatisierungs-Framework und HF-Hardware-in-the-Loop-Testwerkzeuge aufgebaut.}
+            \resumeItemListEnd
+
+    \resumeSubheading
+      {Morse Micro}{Sydney, Australien}{}{}
+
+       % ----------- Team Lead -----------
+       \resumeSubSubheading
+            {Teamleiter, Systemintegrationstests}{Jan. 2023 -- Aug. 2024}
+            \resumeItemListStart
+            \resumeItem{Leitung eines funktionsübergreifenden Ingenieurteams für automatisierte Testinfrastruktur unter Realbedingungen, verantwortlich für Sprints, 1:1-Gespräche, Leistungsbeurteilungen, OKRs und Berichterstattung an die Geschäftsleitung.}
+            \resumeItem{Leitung internationaler Wi-Fi-HaLow-Interoperabilitäts- und Koexistenz-Testevents für die Wireless Broadband Alliance, inkl. eigener Testwerkzeuge wie Durchsatzvermessung, GPS-Signalstärkemonitor und geräteseitiger Datenerfassung für eine Demo bei einem Schlüsselkunden.}
+            \resumeItem{HF-Testaufbauten (variable Dämpfungsglieder, Kanalemulatoren, gemultiplexte Schirmkammern) sowie ein individuelles Testgestell für 2000 Einheiten entworfen und gebaut.}
+            \resumeItemListEnd
+
+        % ----------- Applications Engineer -----------
+        \resumeSubSubheading
+            {Applikationsingenieur}{Jan. 2022 -- Jan. 2023}
+            \resumeItemListStart
+                \resumeItem{Alleiniger Entwickler einer Python-Testautomatisierungssuite für Labor- und Feldtests, inkl. Testausführung, Datenvisualisierung und Berichtserstellung (asyncio, FastAPI, PostgreSQL, pandas, Plotly/Dash, Jenkins, PyTest CI/CD).}
+                \resumeItem{AWS-OpenVPN-Anbindung für Feldtests entworfen, HF-Standortbegehungen durchgeführt und das Graduate-Rotationsprogramm geleitet.}
+            \resumeItemListEnd
+
+        % ----------- Graduate Engineer -----------
+        \resumeSubSubheading
+            {Graduate Engineer (Software)}{Jan. 2021 -- Jan. 2022}
+            \resumeItemListStart
+                \resumeItem{TLV-basiertes UART-Kommunikationsprotokoll in C implementiert, das die printf-Standardbibliothek ersetzte und den Speicherbedarf um 20\,\% senkte.}
+                \resumeItem{Chip-Firmware-Fehler debuggt (Interrupt-Handler, Compiler-Optimierungen) und Evaluation-Kits für die teamübergreifende Nutzung in Betrieb genommen.}
+            \resumeItemListEnd
+
+       \resumeSubheading
+       {Arup}{Brisbane, Australien}{}{}
+       \resumeSubSubheading
+            {Werkstudent Ingenieurwesen}{Nov. 2018 -- Feb. 2019}
+            \resumeItemListStart
+                \resumeItem{Normgerechte Straßenbeleuchtung mithilfe von Simulationsmodellen geplant und verifiziert.}
+            \resumeItemListEnd
+
+       \resumeSubheading
+       {Anglo American}{Middlemount, Australien}{}{}
+       \resumeSubSubheading
+            {Werkstudent Ingenieurwesen}{Nov. 2016 -- Feb. 2017}
+            \resumeItemListStart
+                \resumeItem{Hochspannungspläne für das gesamte Minengelände rechtzeitig zur jährlichen behördlichen Prüfung erstellt und validiert.}
+            \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------AUSBILDUNG-----------
+\section{Ausbildung}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Queensland}{Brisbane, Australien}{}{}
+        \resumeSubSubheading
+            {Bachelor of Engineering in Elektro- und Computertechnik (Honours) (Doppelschwerpunkt)}{Feb. 2014 -- Juni 2020}
+       \resumeSubSubheading
+            {Bachelor of Computer Science (Informatik)}{Feb. 2014 -- Juni 2020}
+  \resumeSubHeadingListEnd
+
+
+%-----------TECHNISCHE KOMPETENZEN-----------
+\section{Technische Kompetenzen}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Sprachen}{: Python, C/C++, Java, PostgreSQL, JavaScript, HTML/CSS, Swift} \\
+     \textbf{Frameworks}{: Django, Flask, FastAPI, React, Next.js, PyQT, PyTest} \\
+     \textbf{Entwicklungswerkzeuge}{: Git, GitLab, Jenkins, Atlassian Suite, Linux, Yocto, Claude Code} \\
+     \textbf{Bibliotheken}{: Asyncio, Pandas, Matplotlib, Numpy, Pip, Poetry, PyEnv} \\
+     \textbf{Analysewerkzeuge}{: Wireshark, Logic, Pandas, Matplotlib, Numpy, Gdb/Valgrind} \\
+     \textbf{Software}{: Datagrip, Visual Studio, QT Designer, BambuStudio/Fusion360, Slack, Microsoft Suite, Google Suite} \\
+     \textbf{Linux-Werkzeuge}{: ssh/telnet, scp/rsync, iperf3/iperf2, ip/ifconfig, route, iw, wavemon, tcpdump, grep/awk/sed, vi/vim, make, gcc, nmap, arp/arp-scan} \\
+     \textbf{Messtechnik}{: Spektrumanalysator, variables Dämpfungsglied, Kanalemulator, Signalgenerator/Oszilloskop, Netzgerät, Logikanalysator, Pluto SDR, LitePoint} \\
+    }}
+ \end{itemize}
+
+%-----------PUBLIKATIONEN-----------
+\section{Publikationen}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{\href{https://ieeexplore.ieee.org/document/10376041}{Wi-Fi HaLow Internet of Things System on Chip (SoC) in Sub-1 GHz}}}{Okt. 2023}
+          \resumeItemListStart
+            \resumeItem{M. S. Raju, A. Shrestha, A. Terry, E. Mendel, \textbf{J. Thorning}, J. Baxter, M. Mohammed, N. Weste, R. K. Chikkam, Y. Zhu. In: \emph{2023 22nd International Symposium on Communications and Information Technologies (ISCIT)}, Sydney, Australia, pp.~1--5. DOI: \href{https://doi.org/10.1109/ISCIT57293.2023.10376041}{10.1109/ISCIT57293.2023.10376041}}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------PROJEKTE-----------
+\section{Projekte}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{LoRaWAN-WSN} $|$ \emph{Python, Django, C, MQTT}}{Juni 2017 -- Jan. 2020}
+          \resumeItemListStart
+            \resumeItem{Drahtloses Sensornetzwerk (WSN) zur Überwachung der Umweltbedingungen an den Seen der University of Queensland umgesetzt.}
+            \resumeItem{C-Firmware zur Datenerfassung und Übertragung über ein LoRaWAN-Netz per MQTT geschrieben.}
+            \resumeItem{Full-Stack-Webanwendung mit Django entwickelt: Backend empfängt Daten vom MQTT-Server, Frontend bietet Echtzeit-Sensorupdates und Datenvisualisierungen.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{divvy} $|$ \emph{Python, React, Django, Swift}}{Jan. 2024 -- heute}
+          \resumeItemListStart
+            \resumeItem{Entwicklung einer Open-Source-Plattform zum Teilen von Ausgaben mit React-Frontend, Django-Backend und eigenständiger iOS-App in Swift.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+\end{document}
