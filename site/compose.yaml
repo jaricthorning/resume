@@ -1,5 +1,5 @@
 # resume.jaric.dev on the homelab.
-#   docker compose up -d --build            # site only, on http://homelab:8085
+#   docker compose up -d --build            # site only, on http://homelab:8086
 #   docker compose --profile tunnel up -d   # also publish it through a Cloudflare Tunnel
 #
 # Not on the gluetun/VPN network: only the media stack goes through the VPN.
@@ -22,7 +22,7 @@ services:
     volumes:
       - resume-cache:/data
     ports:
-      - "8085:8080"   # LAN only; nothing is forwarded on the router
+      - "8086:8080"   # LAN only; nothing is forwarded on the router
     read_only: true
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
@@ -34,7 +34,7 @@ services:
     restart: unless-stopped
     command: tunnel --no-autoupdate run
     environment:
-      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in .env}
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
     depends_on: [resume]
     security_opt: ["no-new-privileges:true"]
 

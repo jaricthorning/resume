@@ -34,10 +34,10 @@ shows only LinkedIn and GitHub. Set `CONTACT_EMAIL` to show an email.
 ```sh
 git clone https://github.com/jaricthorning/resume && cd resume/site
 docker compose up -d --build
-curl http://localhost:8085/healthz
+curl http://localhost:8086/healthz
 ```
 
-That only serves it on the LAN (port 8085). To publish `resume.jaric.dev`
+That only serves it on the LAN (port 8086). To publish `resume.jaric.dev`
 without opening a port on the router, use a Cloudflare Tunnel:
 
 1. Cloudflare dashboard → Zero Trust → Networks → Tunnels → Create tunnel
