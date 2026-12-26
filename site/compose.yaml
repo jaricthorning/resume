@@ -1,0 +1,42 @@
+# resume.jaric.dev on the homelab.
+#   docker compose up -d --build            # site only, on http://homelab:8085
+#   docker compose --profile tunnel up -d   # also publish it through a Cloudflare Tunnel
+#
+# Not on the gluetun/VPN network: only the media stack goes through the VPN.
+name: resume
+
+services:
+  resume:
+    build: .
+    image: resume-site:latest
+    restart: unless-stopped
+    environment:
+      RESUME_REPO: jaricthorning/resume
+      RESUME_BRANCH: main
+      SITE_URL: https://resume.jaric.dev
+      POLL_INTERVAL: 10m
+      # WEBHOOK_SECRET: set in .env to let GitHub push updates instantly
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
+      # CONTACT_EMAIL: shown on the site if set (the repo's email is a placeholder)
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+    volumes:
+      - resume-cache:/data
+    ports:
+      - "8085:8080"   # LAN only; nothing is forwarded on the router
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 64m
+
+  cloudflared:
+    profiles: [tunnel]
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in .env}
+    depends_on: [resume]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  resume-cache:

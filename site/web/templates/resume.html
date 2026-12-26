@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="{{.L.Code}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.R.Name}} · {{index .S "title"}}</title>
+<meta name="description" content="{{index .S "desc"}} {{.R.Name}}">
+<link rel="canonical" href="{{.SiteURL}}{{.L.Path}}/">
+{{range .Langs}}<link rel="alternate" hreflang="{{.Code}}" href="{{$.SiteURL}}{{.Path}}/">
+{{end}}<meta property="og:title" content="{{.R.Name}} · {{index .S "title"}}">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="{{.SiteURL}}{{.L.Path}}/">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <h1>{{.R.Name}}</h1>
+    <p class="contact">
+      {{- if .R.Email}}<a href="mailto:{{.R.Email}}">{{.R.Email}}</a>{{end -}}
+      {{- if .R.LinkedIn}}<a href="https://{{stripScheme .R.LinkedIn}}" rel="me noopener">{{stripScheme .R.LinkedIn}}</a>{{end -}}
+      {{- if .R.GitHub}}<a href="https://{{stripScheme .R.GitHub}}" rel="me noopener">{{stripScheme .R.GitHub}}</a>{{end -}}
+    </p>
+    <nav class="actions" aria-label="Resume">
+      <a class="button" href="/{{.L.PDFName}}">{{index .S "pdf"}}</a>
+      <a class="lang" href="{{.Other.Path}}/" hreflang="{{.Other.Code}}" lang="{{.Other.Code}}">{{index .S "other"}}</a>
+    </nav>
+  </header>
+
+  {{range .R.Sections}}
+  <section>
+    <h2>{{.Title}}</h2>
+    {{if .Skills}}
+    <dl class="skills">
+      {{range .Skills}}<div><dt>{{.Label}}</dt><dd>{{.Values}}</dd></div>
+      {{end}}
+    </dl>
+    {{end}}
+    {{range .Entries}}
+    <article class="entry">
+      {{if .Title}}<div class="row"><h3>{{.Title}}</h3>{{if .Aside}}<span class="aside">{{.Aside}}</span>{{end}}</div>{{end}}
+      {{if .Items}}<ul>{{range .Items}}<li>{{.}}</li>{{end}}</ul>{{end}}
+      {{range .Roles}}
+      <div class="role">
+        <div class="row"><h4>{{.Title}}</h4>{{if .Dates}}<span class="aside">{{.Dates}}</span>{{end}}</div>
+        {{if .Items}}<ul>{{range .Items}}<li>{{.}}</li>{{end}}</ul>{{end}}
+      </div>
+      {{end}}
+    </article>
+    {{end}}
+  </section>
+  {{end}}
+
+  <footer>
+    {{if .Updated}}<span>{{index .S "updated"}} <time datetime="{{.UpdatedISO}}">{{.Updated}}</time></span>{{end}}
+    <span>Built from <a href="https://github.com/jaricthorning/resume">LaTeX source</a>{{if .SHA}} · {{.SHA}}{{end}}</span>
+  </footer>
+</main>
+</body>
+</html>
