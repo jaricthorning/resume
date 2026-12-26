@@ -1,0 +1,33 @@
+# Rebuilds the PDFs whenever a .tex file changes and commits them, so the
+# PDFs on resume.jaric.dev always match the source.
+name: Build PDFs
+on:
+  push:
+    branches: [main]
+    paths: ["*.tex"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            main.tex
+            main_de.tex
+          latexmk_use_xelatex: true
+      - name: Rename and commit
+        run: |
+          mv main.pdf jaric_thorning_resume.pdf
+          mv main_de.pdf jaric_thorning_lebenslauf.pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jaric_thorning_resume.pdf jaric_thorning_lebenslauf.pdf
+          git diff --cached --quiet || git commit -m "Rebuild PDFs from ${GITHUB_SHA::7}"
+          git push
